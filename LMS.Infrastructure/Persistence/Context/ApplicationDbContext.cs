@@ -31,8 +31,13 @@ public class ApplicationDbContext : DbContext
     public DbSet<Answer> Answers => Set<Answer>();
     public DbSet<QuizAttempt> QuizAttempts => Set<QuizAttempt>();
 
+   
+    
+
+    public DbSet<Option> Options => Set<Option>();
+
     // ASSIGNMENTS / PROGRESS / CERTIFICATES
-    public DbSet<AssignmentSubmission> AssignmentSubmissions => Set<AssignmentSubmission>();
+   
     public DbSet<LessonProgress> LessonProgresses => Set<LessonProgress>();
     public DbSet<Certificate> Certificates => Set<Certificate>();
 
@@ -111,16 +116,16 @@ public class ApplicationDbContext : DbContext
             .WithMany()
             .HasForeignKey(qa => qa.UserId);
 
-        // ASSIGNMENT SUBMISSION
-        modelBuilder.Entity<AssignmentSubmission>()
-            .HasOne(s => s.Lesson)
-            .WithMany()
-            .HasForeignKey(s => s.LessonId);
+        //// ASSIGNMENT SUBMISSION
+        //modelBuilder.Entity<AssignmentSubmission>()
+        //    .HasOne(s => s.Lesson)
+        //    .WithMany()
+        //    .HasForeignKey(s => s.LessonId);
 
-        modelBuilder.Entity<AssignmentSubmission>()
-            .HasOne(s => s.User)
-            .WithMany()
-            .HasForeignKey(s => s.UserId);
+        //modelBuilder.Entity<AssignmentSubmission>()
+        //    .HasOne(s => s.User)
+        //    .WithMany()
+        //    .HasForeignKey(s => s.UserId);
 
         // LESSON PROGRESS
         modelBuilder.Entity<LessonProgress>()

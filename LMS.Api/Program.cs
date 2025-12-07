@@ -11,6 +11,9 @@ using LMS.Application.DTOs;
 using LMS.Application.Interfaces.IServices;
 using LMS.Infrastructure.Services;
 using LMS.Infrastructure.Repositories;
+using LMS.Application.IServices;
+
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -57,6 +60,17 @@ builder.Services.AddScoped<ICourseService, CourseService>();
 builder.Services.AddScoped<IModuleService, ModuleService>();
 builder.Services.AddScoped<ILessonService, LessonService>();
 builder.Services.AddScoped<ILessonContentService, LessonContentService>();
+
+builder.Services.AddScoped<IEnrollmentService, EnrollmentService>();
+
+builder.Services.AddScoped<IProgressService, ProgressService>();
+builder.Services.AddScoped<IDashboardService, DashboardService>();
+
+builder.Services.AddScoped<IQuizService, QuizService>();
+
+//builder.Services.AddScoped<IAssignmentService, AssignmentService>();
+
+
 
 // REPOSITORIES
 builder.Services.AddScoped<ICourseRepository, CourseRepository>();

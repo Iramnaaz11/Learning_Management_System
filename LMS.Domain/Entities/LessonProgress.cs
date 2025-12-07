@@ -1,15 +1,14 @@
-﻿namespace LMS.Domain.Entities;
-
-public class LessonProgress
+﻿namespace LMS.Domain.Entities
 {
-    public int Id { get; set; }
+    public class LessonProgress
+    {
+        public int Id { get; set; }
+        public int LessonId { get; set; }
+        public int UserId { get; set; }
+        public bool IsCompleted { get; set; } = false;
+        public DateTime CompletedAt { get; set; } = DateTime.UtcNow;
 
-    public int LessonId { get; set; }
-    public Lesson? Lesson { get; set; }
-
-    public int UserId { get; set; }
-    public User? User { get; set; }
-
-    public bool Completed { get; set; }
-    public DateTime? CompletedAt { get; set; }
+        public Lesson? Lesson { get; set; }
+        public User? User { get; set; }
+    }
 }

@@ -10,5 +10,7 @@ public class Question
     public string Text { get; set; } = "";
     public bool IsMultipleChoice { get; set; } = true;
 
+    public List<Option> Options { get; set; } = new();
+
     public ICollection<Answer> Answers { get; set; } = new List<Answer>();
 }
